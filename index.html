@@ -1,0 +1,1106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>invetation Ali&Fagr</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Alex+Brush&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --royal-burgundy: #4b0000;
+            --rose-accent: #f3f3f3;
+            --royal-gold: #fdfdfd;
+            --cream-ivory: #f3f3f3;
+            --text-dark: #270000;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0d0003;
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+        }
+
+        .phone-container {
+            width: 100%;
+            max-width: 450px;
+            height: 100vh;
+            height: 100dvh;
+            background-color: var(--cream-ivory);
+            position: relative;
+            overflow-y: auto; 
+            overflow-x: hidden;
+            -webkit-overflow-scrolling: touch;
+            scroll-behavior: smooth;
+            box-shadow: 0 0 60px rgba(0, 0, 0, 0.95);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .phone-container::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        #petals-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        #envelope-wrapper {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            pointer-events: auto;
+        }
+
+        .envelope-half-top {
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(135deg, #1f0003 0%, var(--royal-burgundy) 100%);
+            position: relative;
+            transition: transform 1.6s cubic-bezier(0.77, 0, 0.175, 1);
+            border-bottom: 2px solid var(--royal-gold);
+            box-shadow: inset 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .envelope-half-bottom {
+            width: 100%;
+            height: 50%;
+            background: linear-gradient(315deg, #1f0003 0%, var(--royal-burgundy) 100%);
+            position: relative;
+            transition: transform 1.6s cubic-bezier(0.77, 0, 0.175, 1);
+            border-top: 2px solid var(--royal-gold);
+            box-shadow: inset 0 -20px 40px rgba(0,0,0,0.5);
+        }
+
+        .envelope-opened .envelope-half-top {
+            transform: translateY(-100%);
+        }
+        .envelope-opened .envelope-half-bottom {
+            transform: translateY(100%);
+        }
+
+        .seal-trigger-area {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 110;
+            cursor: pointer;
+            transition: all 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+        }
+
+        .envelope-opened .seal-trigger-area {
+            opacity: 0;
+            visibility: hidden;
+            transform: translate(-50%, -50%) scale(0.2);
+            pointer-events: none;
+        }
+
+        .envelope-circle-paper {
+            width: 150px;
+            height: 150px;
+            background-color: var(--cream-ivory);
+            border-radius: 50%;
+            border: 2px solid var(--royal-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4), inset 0 0 20px rgba(207, 174, 112, 0.25);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+            animation: floatSeal 4s ease-in-out infinite alternate;
+        }
+
+        .envelope-circle-paper::after {
+            content: '';
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1.5px solid rgba(68, 0, 0, 0.45);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .circle-names {
+            font-family: 'Playfair Display', serif;
+            font-size: 0.95rem;
+            color: var(--royal-burgundy);
+            letter-spacing: 2px;
+            line-height: 1.4;
+            font-weight: 700;
+            text-transform: uppercase;
+            position: relative;
+        }
+
+        .circle-leaf-left {
+            position: absolute;
+            left: -18px; top: 12px;
+            font-size: 0.72rem;
+            color: var(--royal-gold);
+            transform: rotate(-35deg);
+        }
+
+        .circle-leaf-right {
+            position: absolute;
+            right: -18px; bottom: 12px;
+            font-size: 0.72rem;
+            color: var(--royal-gold);
+            transform: rotate(145deg);
+        }
+
+        .appuyez-arabic {
+            font-family: 'Amiri', serif;
+            font-size: 1.25rem;
+            color: var(--royal-gold);
+            margin-top: 5px;
+            font-weight: 600;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .gold-divider-line {
+            width: 60px;
+            height: auto;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        .slide-royal-arch-card {
+            width: 100%;
+            padding: 50px 20px;
+            background: linear-gradient(to bottom, var(--cream-ivory), #270000);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border-bottom: 2px solid var(--royal-gold);
+        }
+
+        .moorish-arch-card {
+            width: 100%;
+            background-color: #ffffff;
+            border-radius: 160px 150px 24px 24px;
+            padding: 65px 25px 45px 25px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.06);
+            border: 3px solid var(--royal-burgundy);
+            text-align: center;
+            position: relative;
+        }
+
+        .moorish-arch-card::before {
+            background-color: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            padding: 20px 0 !important;
+        }
+
+        .basmala-text-royal {
+            font-family: 'Amiri', serif;
+            font-size: 1.3rem;
+            color: var(--royal-burgundy);
+            margin-bottom: 20px;
+        }
+
+        .wedding-verse-box {
+            font-family: 'Amiri', serif;
+            font-size: 1.15rem;
+            line-height: 1.5;
+            color: var(--royal-burgundy);
+            font-weight: 700;
+            margin-bottom: 30px;
+            border-bottom: 1px double rgba(63, 0, 0, 0.3);
+            padding-bottom: 25px;
+        }
+
+        .family-invitation {
+            font-family: 'Amiri', serif;
+            font-size: 1.25rem;
+            color: var(--text-dark);
+            margin-bottom: 20px;
+        }
+
+        .names-mid-royal {
+            font-family: 'Amiri', serif;
+            font-size: 3rem;
+            color: var(--royal-burgundy);
+            font-weight: 700;
+            margin: 20px 0;
+            letter-spacing: 1px;
+        }
+
+        .wedding-details-parag {
+            font-family: 'Amiri', serif;
+            font-size: 1.25rem;
+            line-height: 1.8;
+            color: #360000;
+        }
+
+        .slide-promise-calendar {
+            width: 100%;
+            padding: 50px 20px;
+            background: linear-gradient(to bottom, #270000, var(--cream-ivory));
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            border-bottom: 2px solid var(--royal-burgundy);
+            max-width: 450px !important;
+        }
+
+        .calendar-card {
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 30px 15px;
+    margin: 20px auto;
+    width: 90%;
+    max-width: 380px;
+    border: 2px solid var(--royal-burgundy);
+    text-align: center;
+    position: relative;
+    direction: rtl;
+    box-sizing: border-box;
+}
+        .calendar-month-name-en {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.35rem;
+            color: var(--royal-burgundy);
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+.calendar-grid-box {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px; /* تقليل المسافة بين الأيام لتتجمع بوسط الكارد تماماً */
+    font-size: 0.85rem;
+    width: 100%;
+    max-width: 280px; /* تقييد عرض الشبكة لتبقى محصورة داخل الكارت بصورة مثالية */
+    margin: 0 auto;
+    direction: rtl;
+}
+        .calendar-day-header {
+    font-weight: bold;
+    color: var(--royal-burgundy);
+    padding-bottom: 8px;
+    font-size: 0.85rem;
+    border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+}
+.calendar-cell-day {
+    height: 35px; /* تحديد ارتفاع ثابت ومثالي للخلايا بدل الـ aspect-ratio لتتجنب التباعد */
+    color: var(--text-dark);
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 0.9rem;
+}
+
+        .highlighted-wedding-day {
+            color: #ffffff !important;
+            font-weight: bold;
+            position: relative;
+            z-index: 2;
+        }
+
+        .highlighted-wedding-day::before {
+            content: '\f004';
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            position: absolute;
+            color: var(--royal-burgundy);
+            font-size: 2.2rem;
+            z-index: -1;
+            animation: beatWeddingHeart 1.2s infinite;
+        }
+
+        .slide-final-countdown-venue {
+            width: 100%;
+            padding: 20px 20px 140px 20px;
+            background-color: var(--cream-ivory);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .timer-royal-title {
+            font-family: 'Alex Brush', cursive;
+            font-size: 3.5rem;
+            color: var(--royal-burgundy);
+            margin-bottom: 5px;
+        }
+
+        .timer-subtitle {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .elegant-linear-timer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .timer-unit-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .timer-numeric-val {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--royal-burgundy);
+            line-height: 1;
+        }
+
+        .venue-mosul-card {
+            background-color: #ffffff;
+            border-radius: 24px;
+            padding: 40px 20px;
+            box-shadow: 0 20px 45px rgba(0,0,0,0.04);
+            border: 3px solid var(--royal-burgundy);
+            text-align: center;
+            width: 100%;
+            max-width: 380px;
+            position: relative;
+            margin-top: 30px;
+        }
+
+        .venue-mosul-card::before {
+            content: '';
+            position: absolute;
+            top: 8px; left: 8px; right: 8px; bottom: 8px;
+            border: 1px dashed var(--royal-burgundy);
+            border-radius: 16px;
+            pointer-events: none;
+        }
+
+        .venue-icon-wrapper {
+            width: 60px;
+            height: 60px;
+            background-color: #f7ebf1;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px auto;
+            color: var(--royal-burgundy);
+            font-size: 1.8rem;
+            border: 2px solid var(--royal-burgundy);
+        }
+
+        .venue-title-en-lux {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.7rem;
+            color: var(--royal-burgundy);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .venue-address-details {
+            font-family: 'Amiri', serif;
+            font-size: 1.35rem;
+            color: var(--text-dark);
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .btn-gold-luxury {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #570013, #b30121);
+            color: #fdfdfd;
+            text-decoration: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.25);
+        }
+
+        .wedding-hashtag-signature {
+            display: block;
+            margin-top: 20px;
+            font-family: 'Amiri', serif;
+            font-size: 1.2rem;
+            color: var(--royal-burgundy);
+            font-weight: 700;
+        }
+
+        .draped-crystals {
+            position: absolute;
+            top: -10px;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        #myMusicBar {
+    display: none !important;
+    position: fixed !important;
+    bottom: 25px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    z-index: 999999 !important;
+    background: rgba(255, 255, 255, 0.2); /* خلفية شفافة */
+    backdrop-filter: blur(10px); /* تأثير الضباب الملكي */
+    border-radius: 50%;
+    padding: 5px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+        #myMusicBar.show-me {
+            display: flex !important;
+        }
+
+        .fade-in-element {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.5s ease-out;
+        }
+        .fade-in-element.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes floatSeal {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.04); }
+        }
+        @keyframes beatWeddingHeart {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+            100% { transform: scale(1); }
+        }
+
+        div {
+            border-bottom: none !important;
+        }
+
+
+
+.notes-standalone-card {
+    background-color: #ffffff;
+    border-radius: 24px;
+    padding: 35px 20px;
+    margin: 30px auto;
+    width: 100%;
+    max-width: 380px;
+    border: 3px solid var(--royal-burgundy);
+    text-align: center;
+    position: relative;
+    box-shadow: 0 15px 35px rgba(0,0,0,0.06);
+    
+    /* خصائص الإخفاء لضمان عدم ظهوره قبل فتح الدعوة */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(40px);
+    transition: all 2.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.notes-standalone-card.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.notes-standalone-card::before {
+    content: '';
+    position: absolute;
+    top: 8px; left: 8px; right: 8px; bottom: 8px;
+    border: 1px dashed var(--royal-burgundy);
+    border-radius: 16px;
+    pointer-events: none;
+}
+@keyframes slideUpFade {
+    0% {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.notes-standalone-card.fade-in-element.is-visible {
+    animation: slideUpFade 2.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
+
+.crystal-rain-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%; /* أو يمكنك تحديدها مثلاً بـ 300px لتبقى في الأعلى فقط */
+    pointer-events: none; /* لتكون خلف العناصر ولا تمنع النقر فوق الأزرار */
+    z-index: 10;
+    overflow: hidden;
+}
+
+#crystalCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.goog-te-banner-frame, .goog-te-gadget, .skiptranslate, iframe[src*="translate.google"], div[class*="goog-te"] {
+    display: none !important;
+    visibility: hidden !important;
+}
+
+body {
+    top: 0 !important;
+}
+
+    </style>
+</head>
+<body>
+
+    <div class="phone-container" id="appInvitationContainer">
+        
+       
+
+        <audio id="inviteSystemAudio" src="music.mp3" loop preload="auto"></audio>
+        <canvas id="petals-canvas"></canvas>
+
+        <div id="envelope-wrapper">
+            <div class="envelope-half-top"></div>
+            
+            <div class="seal-trigger-area" onclick="handleOpenEnvelopeAction()">
+                <div class="envelope-circle-paper">
+                    <span class="circle-names">
+                        Ali<br>&amp;<br>Fajr
+                        <span class="circle-leaf-left"><i class="fa-solid fa-leaf"></i></span>
+                        <span class="circle-leaf-right"><i class="fa-solid fa-leaf"></i></span>
+                    </span>
+                </div>
+                <div class="appuyez-arabic">انقر لفتح الدعوة</div>
+                <svg class="gold-divider-line" viewBox="0 0 300 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M10 10 C 30 20, 70 0, 90 10" stroke="#cfae70" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </div>
+
+            <div class="envelope-half-bottom"></div>
+        </div>
+
+        <!-- محتوى الدعوة الداخلي -->
+        <div id="mainInvitationBody" style="display: none; width: 100%;"> 
+            
+            <!-- الشريحة الأولى: صورة البجعات (bg.jpg) كأول شريحة حقيقية متكاملة -->
+            <div style="width: 100%; height: 100vh; height: 100dvh; position: relative; flex-shrink: 0;">
+                <img src="bg.jpg" style="width: 100%; height: 100%; object-fit: cover; display: block;" alt="First Slide">
+            </div>
+
+            <!-- الشريحة الثانية: كارت الدعوة الرسمي المقوس -->
+            <div class="slide-royal-arch-card" id="invitationContentSlide">
+                <div class="moorish-arch-card">
+                    <div class="text-inside-arch-canvas">
+                        <div class="basmala-text-royal">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+                        <div class="wedding-verse-box">
+                            ﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾
+                        </div>
+                        <div class="family-invitation wedding-verse-box">نتشرف بدعوتكم لحضور حفل زفاف</div>
+                        <div class="names-mid-royal wedding-verse-box fade-in-element">عَلّيِ &amp; فَجْر</div>
+                        <div class="wedding-details-parag wedding-verse-box">
+                            وذلك بمشيئة الله تعالى يوم السبت الموافق<br>
+                            <strong style="color: #4b0000; font-size: 1.8rem; display: block; margin: 15px 0;">26 أيلول 2026</strong>
+                            في تمام الساعة الرابعة والنصف عصراً.<br> وبحضوركم تكتمل أنوار مسرتنا.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الشريحة الثالثة -->
+            <div class="slide-promise-calendar">
+                <div style="width: 100%; position: relative; padding: 0 10px;">
+                    <img src="download11.png" style="width: 100%; height: auto; display: block; margin: 0 auto;" alt="Promise">
+                    <div style="position: absolute; top: 15%; width: 100%; text-align: center; color: #ffffff; padding: 0 50px;">
+                        <div style="font-family: 'Amiri', serif; font-size: 1.9rem; margin-bottom: 10px;">عهد العمر</div>
+                        <div style="font-family: 'Amiri', serif; line-height: 1.7; font-size: 1.1rem;">
+                            أهلاً بك في حياتي..
+                            <br> في قلبي.. وحاضري
+                            وكل خطواتي..
+                            <br>اليوم تبدأ رحلتنا معاً بكل حب ومودة،
+                            <br>أعاهدك أن أكون رفيقك الأوفى بلا حواجز <br>ولا حدود..
+                            <br>وأن تتشابك أيدينا كما هي قلوبنا للأبد.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="calendar-card">
+                    <div class="calendar-month-name-en">September 2026 / سبتمبر</div>
+                    <div class="calendar-grid-box">
+                        <div class="calendar-day-header">أحد</div>
+                        <div class="calendar-day-header">اثنين</div>
+                        <div class="calendar-day-header">ثلاثاء</div>
+                        <div class="calendar-day-header">أربعاء</div>
+                        <div class="calendar-day-header">خميس</div>
+                        <div class="calendar-day-header">جمعة</div>
+                        <div class="calendar-day-header">سبت</div>
+                        
+                        <div></div><div></div>
+                        <div class="calendar-cell-day">1</div>
+                        <div class="calendar-cell-day">2</div>
+                        <div class="calendar-cell-day">3</div>
+                        <div class="calendar-cell-day">4</div>
+                        <div class="calendar-cell-day">5</div>
+                        <div class="calendar-cell-day">6</div>
+                        <div class="calendar-cell-day">7</div>
+                        <div class="calendar-cell-day">8</div>
+                        <div class="calendar-cell-day">9</div>
+                        <div class="calendar-cell-day">10</div>
+                        <div class="calendar-cell-day">11</div>
+                        <div class="calendar-cell-day">12</div>
+                        <div class="calendar-cell-day">13</div>
+                        <div class="calendar-cell-day">14</div>
+                        <div class="calendar-cell-day">15</div>
+                        <div class="calendar-cell-day">16</div>
+                        <div class="calendar-cell-day">17</div>
+                        <div class="calendar-cell-day">18</div>
+                        <div class="calendar-cell-day">19</div>
+                        <div class="calendar-cell-day">20</div>
+                        <div class="calendar-cell-day">21</div>
+                        <div class="calendar-cell-day">22</div>
+                        <div class="calendar-cell-day">23</div>
+                        <div class="calendar-cell-day">24</div>
+                        <div class="calendar-cell-day">25</div>
+                        <div class="calendar-cell-day highlighted-wedding-day">26</div>
+                        <div class="calendar-cell-day">27</div>
+                        <div class="calendar-cell-day">28</div>
+                        <div class="calendar-cell-day">29</div>
+                        <div class="calendar-cell-day">30</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الشريحة الخامسة: العداد والموقع -->
+            <div class="slide-final-countdown-venue" style="background-color: var(--cream-ivory); padding: 20px 20px 40px 20px; display: flex; flex-direction: column; align-items: center;">
+<div class="crystal-rain-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 250px; z-index: 10; pointer-events: none;">
+    <canvas id="crystalCanvas" style="width: 100%; height: 100%; display: block;"></canvas>
+</div>
+                <div style="position: relative; width: 100%; max-width: 400px; height: 650px; border-radius: 200px 200px 40px 40px; overflow: hidden; border: 3px solid var(--royal-gold); box-shadow: 0 15px 40px rgba(0,0,0,0.3); display: flex; flex-direction: column; justify-content: flex-end;">
+                    <img src="s.jpg" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1;" alt="Venue">
+                    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.2); z-index: 2;"></div>
+
+                    <div style="position: relative; z-index: 3; padding-bottom: 180px; text-align: center; width: 100%;">
+                        <div class="timer-royal-title" style="color: #ffffff; font-size: 3.5rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.7); margin-bottom: 5px;">La Célébration</div>
+                        <div class="timer-royal-title" style="color: #ffffff; font-size: 3rem; text-shadow: 2px 2px 10px rgba(0,0,0,0.7); margin-top: -15px;">Commence</div>
+                        
+                        <div class="timer-subtitle" style="color: #faf6f0; font-weight: bold; margin-bottom: 20px;">متبقي على ليلتنا الموعودة</div>
+
+                        <div class="elegant-linear-timer" style="justify-content: center; gap: 15px;">
+                            <div class="timer-unit-container"><span class="timer-numeric-val" id="daysVal" style="color: #f5f3f0; font-size: 3rem;">00</span><span style="color: #ffffff; font-size: 0.75rem;">أيام</span></div>
+                            <div class="timer-colon-divider" style="color: #f5f3f0;">:</div>
+                            <div class="timer-unit-container"><span class="timer-numeric-val" id="hoursVal" style="color: #f5f3f0; font-size: 3rem;">00</span><span style="color: #ffffff; font-size: 0.75rem;">ساعات</span></div>
+                            <div class="timer-colon-divider" style="color: #f5f3f0;">:</div>
+                            <div class="timer-unit-container"><span class="timer-numeric-val" id="minsVal" style="color: #f5f3f0; font-size: 3rem;">00</span><span style="color: #ffffff; font-size: 0.75rem;">دقائق</span></div>
+                            <div class="timer-colon-divider" style="color: #f5f3f0;">:</div>
+                            <div class="timer-unit-container"><span class="timer-numeric-val" id="secsVal" style="color: #f5f3f0; font-size: 3rem;">00</span><span style="color: #ffffff; font-size: 0.75rem;">ثواني</span></div>
+                        </div>
+
+                        <div style="position: absolute; bottom: 5px; left: 0; width: 100%; display: flex; justify-content: center; z-index: 10;">
+                            <img src="wwwzzz.png" style="width: 350px; height: auto;" alt="Swans">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="venue-mosul-card" style="margin-top: 30px; width: 100%; max-width: 380px;">
+                    <div class="venue-icon-wrapper"><i class="fa-solid fa-map-location-dot"></i></div>
+                    <div class="venue-title-en-lux">My City VIP</div>
+                    <div class="venue-address-details">قاعة ماي سيتي في آي بي <br> الغابات قرب حديقة الشعب</div>
+                    <a href="https://maps.app.goo.gl/sPsxfuviifRqN419A" target="_blank" class="btn-gold-luxury"><i class="fa-solid fa-compass"></i> انقر لعرض موقع القاعة</a>
+                </div>
+            </div>
+
+       
+
+<!-- الملاحظات-->
+        <div style="width: 100%; padding: 20px 20px 50px 20px; display: flex; flex-direction: column; align-items: center; background-color: var(--cream-ivory);">
+                <div class="notes-standalone-card fade-in-element" style="
+                    background-image: url('download (1).jpg') !important; 
+                    background-size: cover !important; 
+                    background-position: center !important; 
+                    border: 3px solid var(--royal-gold) !important;
+                ">
+                    <div class="note-row" style="color: #ffffff !important; justify-content: center; margin-bottom: 15px; display: flex; align-items: center;">
+                        <span style="font-family: 'Amiri', serif; font-size: 1.4rem;">يُمنع التصوير منعاً باتاً</span>
+                        <i class="fa-solid fa-camera-slash" style="margin-right: 10px;"></i>
+                    </div>
+                    <div class="note-row" style="color: #ffffff !important; justify-content: center; display: flex; align-items: center;">
+                        <span style="font-family: 'Amiri', serif; font-size: 1.4rem;">لطفاً جنة الأطفال منازلهم</span>
+                        <i class="fa-solid fa-ban" style="margin-right: 10px;"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+
+
+
+
+        <div id="myMusicBar">
+            <button onclick="togglePlayStateMusic()" style="width: 48px; height: 48px; border-radius: 50%; background: #4b0000; border: 2px solid white; color: white; cursor: pointer; display: flex; justify-content: center; align-items: center; box-shadow: 0 4px 15px rgba(0,0,0,0.3);">
+                <i class="fa-solid fa-music" id="bottomMusicIcon"></i>
+            </button>
+        </div>
+
+
+
+<div id="toastNotification" style="
+    display: none;
+    position: fixed;
+    top: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background-color: rgba(75, 0, 0, 0.9);
+    color: #fff;
+    padding: 10px 25px;
+    border-radius: 30px;
+    font-family: 'Amiri', serif;
+    font-size: 1.1rem;
+    z-index: 9999999;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    pointer-events: none;
+"></div>
+
+
+
+
+
+
+ </div>
+
+    
+
+    <script>
+        function handleOpenEnvelopeAction() {
+            const envelope = document.getElementById('envelope-wrapper');
+            const cover = document.getElementById('welcome-cover');
+            const container = document.getElementById('appInvitationContainer');
+            const mainBody = document.getElementById('mainInvitationBody'); 
+            const music = document.getElementById('inviteSystemAudio');
+
+            music.play().catch(e => console.log("Audio play error: ", e));
+
+            if (cover) cover.style.display = 'none';
+            if (envelope) envelope.classList.add('envelope-opened');
+            
+            if (mainBody) {
+                mainBody.style.display = 'block'; 
+                mainBody.style.setProperty('display', 'block', 'important');
+            }
+            
+            container.style.overflowY = 'auto'; 
+            
+            // فتح الظرف وإخفاؤه
+            setTimeout(() => {
+                if (envelope) envelope.style.display = 'none';
+                const bar = document.getElementById('myMusicBar');
+                if (bar) {
+                    bar.style.display = 'flex';
+                    bar.style.setProperty('display', 'flex', 'important');
+                    bar.classList.add('show-me');
+                }
+            }, 1500);
+
+            // تفعيل التمرير التلقائي فوراً مع النقرة ليقبله الموبايل
+            setTimeout(() => {
+                startMobileAutoScroll();
+            }, 1600);
+
+            runRoseRainAnimation();
+            initCrystalRain();
+        }
+
+        // دالة مخصصة للتمرير التلقائي المتوافق مع الهواتف الذكية
+        function startMobileAutoScroll() {
+            const container = document.getElementById('appInvitationContainer');
+            if (!container) return;
+            
+            let isAutoScrolling = true;
+
+            // إيقاف التمرير التلقائي بمجرد أن يلمس المستخدم الشاشة ليتصفح بحرية
+            container.addEventListener('touchstart', () => { isAutoScrolling = false; }, { passive: true });
+            container.addEventListener('wheel', () => { isAutoScrolling = false; }, { passive: true });
+
+            function step() {
+                if (!isAutoScrolling) return; 
+
+                // التحريك التدريجي الناعم
+                if (container.scrollTop + container.clientHeight < container.scrollHeight - 10) {
+                    container.scrollTop += 0.8; // سرعة النزول الهادئة
+                    requestAnimationFrame(step);
+                } else {
+                    isAutoScrolling = false; 
+                }
+            }
+
+            // الانتظار لمدة 3 ثوانٍ (3000 ملي ثانية) على الصفحة الأولى ثم بدء النزول بهدوء
+            setTimeout(() => {
+                requestAnimationFrame(step);
+            }, 3000);
+        }
+
+        function runRoseRainAnimation() {
+            const canvas = document.getElementById('petals-canvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+
+            const roseImg = new Image();
+            roseImg.src = 'rose.png';
+
+            const petals = [];
+            for (let i = 0; i < 50; i++) {
+                petals.push({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height - canvas.height,
+                    size: Math.random() * 30 + 20,
+                    speed: Math.random() * 1.5 + 1,
+                    angle: Math.random() * Math.PI * 2,
+                    spin: Math.random() * 0.04 - 0.02,
+                    opacity: Math.random() * 0.5 + 0.5
+                });
+            }
+
+            function draw() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < petals.length; i++) {
+                    let p = petals[i];
+                    ctx.save();
+                    ctx.globalAlpha = p.opacity;
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.angle);
+                    ctx.drawImage(roseImg, -p.size / 2, -p.size / 2, p.size, p.size);
+                    ctx.restore();
+                }
+                update();
+            }
+
+            function update() {
+                for (let i = 0; i < petals.length; i++) {
+                    let p = petals[i];
+                    p.y += p.speed;
+                    p.angle += p.spin;
+                    p.x += Math.sin(p.y / 30) * 1.2;
+
+                    if (p.y > canvas.height + 30) {
+                        p.y = -30;
+                        p.x = Math.random() * canvas.width;
+                    }
+                }
+            }
+
+            setInterval(draw, 25);
+        }
+
+        
+
+        function togglePlayStateMusic() {
+            const music = document.getElementById('inviteSystemAudio');
+            const icon = document.getElementById('bottomMusicIcon');
+            const toast = document.getElementById('toastNotification');
+            
+            if (music.paused) {
+                music.play();
+                icon.className = "fa-solid fa-music fa-spin";
+                showToast("تم تشغيل الموسيقى", true); // إرسال true يعني أيقونة صوت
+            } else {
+                music.pause();
+                icon.className = "fa-solid fa-volume-xmark";
+                showToast("تم كتم الموسيقى", false); // إرسال false يعني أيقونة كتم
+            }
+        }
+
+        // دالة عرض الإشعار الجمالية
+        // دالة عرض الإشعار الجمالية باستخدام الأيقونات
+        function showToast(message, isPlaying) {
+            const toast = document.getElementById('toastNotification');
+            
+            // نستخدم أيقونات FontAwesome المضمونة
+            // fa-volume-up للصوت، fa-volume-off للكتم
+            const iconClass = isPlaying ? "fa-solid fa-volume-up" : "fa-solid fa-volume-off";
+            
+            toast.innerHTML = `<i class="${iconClass}" style="margin-left: 10px;"></i> ${message}`;
+            
+            toast.style.display = 'block';
+            toast.style.opacity = '1';
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => {
+                    toast.style.display = 'none';
+                }, 500);
+            }, 2000);
+        }
+
+        function initWeddingTimer() {
+            const targetWeddingDate = new Date("September 26, 2026 19:00:00").getTime();
+
+            setInterval(function() {
+                const now = new Date().getTime();
+                const difference = targetWeddingDate - now;
+
+                if (difference > 0) {
+                    const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const mins = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                    const secs = Math.floor((difference % (1000 * 60)) / 1000);
+
+                    document.getElementById("daysVal").innerHTML = days < 10 ? "0" + days : days;
+                    document.getElementById("hoursVal").innerHTML = hours < 10 ? "0" + hours : hours;
+                    document.getElementById("minsVal").innerHTML = mins < 10 ? "0" + mins : mins;
+                    document.getElementById("secsVal").innerHTML = secs < 10 ? "0" + secs : secs;
+                }
+            }, 1000);
+        }
+        initWeddingTimer();
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 }); 
+
+        document.querySelectorAll('.fade-in-element').forEach(el => {
+            observer.observe(el);
+        });
+
+
+    function initCrystalRain() {
+        const canvas = document.getElementById('crystalCanvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+
+        // ضبط أبعاد الكانفس لتناسب الحاوية
+        function resizeCanvas() {
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // إنشاء خيوط الكريستال المتدلية
+        const crystals = [];
+        const numCrystals = 45; // عدد خيوط الكريستال
+
+        for (let i = 0; i < numCrystals; i++) {
+            crystals.push({
+                x: Math.random() * canvas.width,
+                length: Math.random() * 150 + 100, // طول الخيط المتدلي
+                speed: Math.random() * 0.5 + 0.2, // سرعة وميض البريق بداخله
+                sparkles: Array.from({ length: 8 }, () => ({
+                    yOffset: Math.random() * 200,
+                    size: Math.random() * 2.5 + 0.8,
+                    alpha: Math.random(),
+                    fadeSpeed: Math.random() * 0.03 + 0.01
+                }))
+            });
+        }
+
+        function animateCrystals() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            crystals.forEach(c => {
+                // رسم خيط الكريستال النحيل والنازل من الأعلى
+                ctx.strokeStyle = 'rgba(255, 255, 255, 0.15)';
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(c.x, 0);
+                ctx.lineTo(c.x, c.length);
+                ctx.stroke();
+
+                // رسم نقاط البريق والضوء المتلألئة على طول الخيط
+                c.sparkles.forEach(s => {
+                    s.alpha += s.fadeSpeed;
+                    let currentAlpha = Math.abs(Math.sin(s.alpha));
+
+                    ctx.fillStyle = `rgba(255, 255, 255, ${currentAlpha})`;
+                    ctx.beginPath();
+                    // نقطة بريق كريستالية دائرية متوهجة
+                    ctx.arc(c.x, (s.yOffset % c.length), s.size, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // توهج إضافي لنقطة الضوء
+                    if (s.size > 2) {
+                        ctx.shadowBlur = 8;
+                        ctx.shadowColor = '#ffffff';
+                    } else {
+                        ctx.shadowBlur = 0;
+                    }
+                });
+            });
+
+            requestAnimationFrame(animateCrystals);
+        }
+
+        animateCrystals();
+    }
+
+    // تشغيل الدالة فور تحميل الصفحة
+    window.addEventListener('DOMContentLoaded', initCrystalRain);
+
+
+
+window.addEventListener('DOMContentLoaded', () => {
+        const observerNotes = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                }
+            });
+        }, { threshold: 0.1 }); 
+
+        document.querySelectorAll('.notes-standalone-card').forEach(el => {
+            observerNotes.observe(el);
+        });
+    });
+</script>
+        
+   
+</body>
+</html>
